@@ -1,0 +1,99 @@
+# PROJECT_HANDOVER.md
+
+Source: one Cowork conversation (latest segment, ~Sep–Oct 2026). Earlier segments were summarized, not re-read. Items marked [from summary] were not re-inspected. No repository was inspected in this migration; everything about files is as reported in the conversation.
+
+## 1. Project Overview
+- Name: Law-firm website `ismailibrahimalhos.com` (Ismail Ibrahim Alhosani Advocates & Legal Consultants, Dubai). Name is confirmed by domain/repo.
+- Repo: `serelldc/ISMAIL-IBRAHIM-ALHOSANI`, GitHub Pages, branch `main`. DNS is in Wix (ns10/ns11.wixdns.net).
+- Account holder/handler: Rell (SRDC). GitHub ownership transfer to the firm is explicitly deferred.
+- Owner/client: Advocate Ismail Ibrahim Alhosani (DET License No. 1210668; address and phone are on the site).
+- Related but separate workstream: Google Business Profile (GBP) duplicate-listing dispute and off-site reputation items (see section 10).
+
+## 2. Objectives and Expected Results
+- Rank the firm in Google (organic/SEO) for UAE legal practice areas, especially "Interpol lawyer Dubai / Red Notice / extradition".
+- Client wants an "Best Interpol Lawyer" presence like competitor LawDXB's Google ad card (photo of advocate, office, staff). Decision: organic/SEO first, not paid ads.
+- Expected: indexed Interpol pages, growing impressions/clicks in Google Search Console (GSC), GBP photos live, backlinks.
+
+## 3. Confirmed Requirements
+- Interpol Red Notice & Extradition page must be a practice-area page in the site's existing pattern, covering all Interpol services (Red Notice removal/challenge, extradition defense, Interpol arrest warrant consultation).
+- Photos (advocate, office, staff) will be added later; client has none yet.
+- 5-language support (en, ar RTL, zh, ru, de) on every page via client-side i18n.
+- New practice pages follow `skills/practice-area-page/SKILL.md` (6 steps / 6 scenarios / 7 services / 5 FAQs; copy `diac-arbitration-lawyer-dubai.html`).
+- Sub-pages are linked from category hub pages, not from the homepage mega-menu (14 hubs only).
+
+## 4. Technical Stack
+- Static HTML (~133+ pages), inline CSS/JS per page, no build step in repo. Sitemap `sitemap.xml` (~148 URLs).
+- i18n: `var I18N={en:{},ar:{dir:"rtl"},zh:{},ru:{},de:{}}`, `applyLanguage()`, `data-i18n` attributes, localStorage key `alhosani_lang`.
+- Schema JSON-LD: Service + BreadcrumbList (practice pages); Article + FAQPage + BreadcrumbList (guides); FAQPage on Interpol, Family, IP pages.
+- Tools: GitHub Pages, Google Search Console (verified by HTML tag + DNS TXT), Wix DNS, Google Business Profile.
+- Sandbox helper scripts (/tmp/gen: content.py, build.py, hub.py, applyhub.py) are likely wiped; not part of the repo.
+
+## 5. Architecture and Important Files
+(as reported; verify in repo)
+- `interpol-red-notice-extradition-lawyer-dubai.html` — practice page, breadcrumb to criminal-law.html, FAQPage schema.
+- `interpol-red-notice-uae-guide.html` — blog guide.
+- `criminal-law.html` — hub; sv13 card links to Interpol page.
+- `travel-ban`, `criminal-defense`, `bail-release`, `criminal-appeal`, `white-collar-crime`, `criminal-litigation` `-lawyer-dubai.html` — each has `rel_interpol` related link (+ i18n keys).
+- `blog.html` — card9 for the guide.
+- `family-law.html`, `intellectual-property-law.html` — keyword intro, 4 FAQs + FAQPage schema, related guides.
+- `sitemap.xml` — Interpol page and guide added.
+- Outputs folder (not the repo): `gbp-support-case-draft.txt`, a copy of the Interpol page.
+
+## 6. Existing Implementation
+- Reported implemented and pushed to `main`; commits 965a70d, 86bb21b, 95c1120, e399070, 2042ce2. Reported live: the user confirmed the Interpol page renders correctly after the `.box` fix. Other pages' live rendering was not independently confirmed in this conversation.
+- Explicitly NOT implemented: hero photo section on the Interpol page; backlinks; paid Google Ads. A visual mockup of an Interpol Google result card was shown inline only (not a repo file).
+
+## 7. Completed Tasks
+See TODO.md for statuses. Summary: GSC domain verification (user screenshot showed "verified owner"); Interpol practice page, guide, internal links, hreflang fix, FAQ schema, sitemap; Family/IP hub content; indexing requests submitted.
+
+**2026-10-09 audit (T1/D9):** Repo inspected directly (not just reported) via three read-only checks: (1) docs vs. repo consistency, (2) Interpol page/guide/hub/sibling/sitemap/hreflang wiring, (3) i18n parity + real HTML-parser tag-balance + internal-link resolution across the 12 recently-touched pages. All code-level items confirmed COMPLETE — zero broken hreflang, zero tag-balance errors, zero broken internal links, full 5-language parity. Two minor non-breaking findings not actioned (out of scope for this audit): `interpol-red-notice-uae-guide.html` and `blog.html` each have a handful of translated-but-unreferenced i18n keys (dead data, doesn't affect rendering). GSC/GA4 indexing outcomes remain separately unverified (not code-checkable) — see T2/T7.
+
+## 8. Pending Tasks and Priorities
+See TODO.md. Top three: (1) re-check Interpol indexing in GSC after 1–2 weeks, (2) obtain photos and add to Interpol page + GBP, (3) backlinks/directory submissions.
+
+## 9. Important Decisions
+- Organic/SEO first; no Google Ads for now ("Hindi muna, SEO/organic muna").
+- Interpol is a practice-area page linked from `criminal-law.html` hub, matching existing pattern.
+- GitHub ownership transfer deferred.
+- The LawDXB ad card is a paid image extension; organic equivalent is GBP photos. Do not copy LawDXB branding/photos.
+
+## 10. Known Issues and Risks
+- Interpol practice page last seen "Crawled – currently not indexed"; re-requested. Guide, family-law, IP pages indexing requested; status unknown.
+- GSC "request indexing" is rejected if requested before GitHub Pages finishes deploying (~40–60 s).
+- [UPDATED 2026-11-25] GBP duplicate/ownership issue RESOLVED: advo@ismailibrahimalhos.com verified and now manages the profile (see section 14). Remaining: confirm Owner vs Manager role.
+- Earlier-segment open items [from summary, unverified]: 2GIS response; legaladviceme.com email send status; ELAS Legal / londonlegals correction/cease-and-desist letters awaiting advocate review/signature.
+- No live access to GA4/GSC data; performance report was based on user screenshots.
+- Naive tag counting previously missed a bad closing tag; use real HTML parsing for balance checks.
+
+## 11. Dependencies and Configuration
+- Needs: GitHub push access (token supplied by user at runtime; never store; env name suggestion `GITHUB_TOKEN`), GSC access, Wix DNS access, GBP access (advocate).
+- No secrets in this file. Tokens given in chat were used once and must not be reused or recorded.
+
+## 12. Unresolved Questions
+- Was the GBP support case submitted? When?
+- Will client fund Google Ads?
+- When will advocate/office/staff photos arrive; which are approved for public use?
+- Backlinks: does the user want directory lists and draft emails (offered, not confirmed)?
+- Status of earlier-segment correspondence items above.
+- Full list of other pages changed in earlier segments is not available here.
+
+## 13. Recommended Next Action
+Audit repo vs this document (no edits), then check GSC indexing for the Interpol pages once 1–2 weeks have passed since the last request; meanwhile prepare the backlinks package if the user confirms.
+
+## 14. Update — 2026-11-25 (supersedes stale items above where they conflict)
+**GSC (property `sc-domain:ismailibrahimalhos.com`, sign in as serellydc1228@gmail.com; the advo@ account has no GSC access):** 28d to 2026-11-23: 69 clicks, 4.53K impressions, CTR 1.5%, avg position 46.7 (trend 56.1 → 49.8 → 47.5 → 46.7). 150 indexed, 5 not indexed (3 http/www→https redirects, 1 old 404 `www…/book-online`, 1 canonical — all normal). Clicks still mostly branded. New non-brand impressions: "real estate lawyer dubai" (59), "arbitration lawyers in dubai" (42), IP queries (40–54) — 0 clicks yet. Next recheck ~2026-12-02.
+
+**Repo / commits on `main`:** 690ba6c (Arabic real-estate + labor hubs, hreflang, sitemap), 91df5a4 (expanded labor/criminal/maritime/real-estate hubs), 7a5a045 (office hours daily 9AM–8PM in 5 languages + JSON-LD on index.html and ar/index.html). BACKLINKS_PLAN.md hours updated (untracked/draft).
+
+**Google Business Profile (Work Chrome, signed in as advo@ismailibrahimalhos.com):** access request 2026-11-17; former-staff owner did not respond; after 3 days Google offered "Get verified" for the existing profile → SMS code to 050 338 9154 → verified 2026-11-25. Edits done: hours Mon–Sun 09:00–20:00; services pruned (removed Civil rights, Consumer advocacy, Disability benefits, Entertainment, Government, Insurance, Legal malpractice, Nonprofit, Property damage, Water) and added Family law, Probate, Arbitration, Labor and employment law, Construction law, Banking and finance law, Sports law, Real estate law; **Website corrected from `https://www.alhosanilawyers.com/` (wrong site with invalid certificate) to `https://ismailibrahimalhos.com/`** — correct in Incognito; normal browsers may show old link until cache refreshes. Chat = WhatsApp +971503389154 (correct). Location "Garhoud Star building, Room No. 317" (unchanged). NOT done: description (draft awaiting advocate), opening date, photos, review replies, "Add your services" onboarding defaults were not accepted.
+
+**Decisions:** Hours are daily 9:00–20:00 everywhere (user instruction 2026-11-25; replaces Sun–Thu 9–18). Do NOT change the listing phone to a personal number — NAP must stay +971 50 338 9154.
+
+**Flags for advocate (no invented claims rule):** live homepage shows "10+ years in practice", "1000+ cases handled", "4 Dubai office", "DIFC & onshore courts", three named testimonials, and a visible placeholder "[Advocate photo — add when available]". Verify or remove.
+
+**Security:** classic GitHub tokens must come from account `serelldc` (a token from `strategicresourcedc-arch` gives 403). Several tokens were pasted in chat during the project — user must revoke them; never store or reuse. Push is done by the user from Mac Terminal (`git push origin main`, Username `serelldc`, Password = token typed at the prompt only). Sandbox cannot commit to the mounted repo (index.lock).
+
+**Tooling notes:** Claude-in-Chrome has multiple browsers; the one signed into advo@ ("Work" profile) is a different device ID from the GSC one and device names/IDs change after reconnects — check the account before acting. Clicks by coordinates go stale after scrolling; always scroll to top and re-screenshot (one accidental sponsored-ad click happened).
+
+## Multi-conversation note
+This is one part of a larger project (SEO, reputation, GBP, content). Import handovers from earlier segments for: prior page builds, competitor/reputation cases, analytics setup.

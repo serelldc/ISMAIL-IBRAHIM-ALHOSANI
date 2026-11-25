@@ -1,0 +1,44 @@
+# TODO.md
+
+Statuses: TODO | IN PROGRESS | BLOCKED | DONE — VERIFIED | DONE — UNVERIFIED. Verified = supported by evidence in the conversation (user screenshot or live check).
+Last updated: 2026-11-25.
+
+## Pending
+
+| ID | Task | Pri | Status | Depends on | Expected result / Acceptance | Files |
+|---|---|---|---|---|---|---|
+| T3 | Collect advocate/office/staff photos; add hero/photo section to Interpol page + homepage (replace "[Advocate photo — add when available]" placeholder); upload to GBP | P1 | BLOCKED | photos from advocate | Photos optimized (alt text, 5-lang captions) on pages; uploaded to GBP; no stock/competitor images | interpol-red-notice-extradition-lawyer-dubai.html, index.html |
+| T4 | Backlinks: submit to directories (Lawzana, Yellow Pages UAE, Global Law Directories, HG.org, GoodFirms; Gulf Advocates by email) | P2 | BLOCKED (advocate approval not received) | advocate approval | NAP-consistent submissions (hours now daily 9AM–8PM); log each in this file | BACKLINKS_PLAN.md |
+| T6 | Decide on Google Ads "Best Interpol Lawyer" card | P3 | BLOCKED | client budget/account | Client decision recorded | — |
+| T7 | Refresh performance report PDF for boss with newer GSC numbers | P2 | TODO | none | Interpol_SEO_Update.pdf updated (position 46.7, 150 indexed) | outputs/Interpol_SEO_Update.pdf |
+| T8 | Earlier open items: 2GIS reply, legaladviceme.com email, ELAS Legal / londonlegals letters | P2 | BLOCKED/UNKNOWN | advocate review/signature; user status | Status confirmed by user | — |
+| T9 | Monitor hub effects in GSC (real-estate, labor, criminal, maritime, /ar/ hubs, Family/IP) | P2 | IN PROGRESS | time | Recheck ~2026-12-02; compare positions/impressions vs 2026-11-25 baseline | hubs |
+| T10 | GBP description: advocate reviews draft, then apply | P1 | BLOCKED | advocate OK | Description saved in GBP (≤750 chars, no unverifiable claims); opening date only if confirmed | outputs/gbp-description-draft.txt |
+| T11 | GBP: add photos; draft + post replies to the 5 reviews | P2 | BLOCKED | photos + advocate OK | Photos live; replies approved before posting | — |
+| T12 | Advocate to verify/correct homepage claims: "10+ years", "1000+ cases", "4 Dubai office" stat, "DIFC & onshore courts", 3 named testimonials (client consent?) | P1 | TODO | advocate answers | Only verified claims remain on site (CLAUDE.md: no invented claims) | index.html + i18n |
+| T13 | Advocate to review legal wording in new hubs (e.g., Federal Decree-Law No. 33 of 2021) | P2 | TODO | advocate | Wording confirmed or corrected | labor-employment-law.html, ar hubs, etc. |
+| T14 | Revoke all GitHub tokens pasted/used in chat (settings/tokens, as serelldc) | P1 | TODO | user | No active leftover tokens; use fresh token at runtime only | — |
+| T15 | Confirm GBP role level (Owner vs Manager) for advo@ in Business Profile settings → Managers; if Manager, request/transfer to Primary owner | P2 | TODO | GBP processing (up to 5 days from 2026-11-25) | advo@ = Primary owner | — |
+| T16 | Optional: clean 1 old 404 (`www…/book-online`) — no action needed, will drop out; 3 redirect URLs are normal | P3 | DONE — no action | — | — | — |
+
+Priority notes: no P0. Keep NAP identical everywhere: Salem Building (Garhoud Star), Al Garhoud, Office 317, 3rd Floor, Dubai; +971 50 338 9154; advo@ismailibrahimalhos.com; hours daily 9:00–20:00; DET 1210668.
+
+## Done
+
+| ID | Task | Status | Evidence |
+|---|---|---|---|
+| D1 | GSC ownership via DNS TXT | DONE — VERIFIED | User screenshot "verified owner" |
+| D2 | Interpol practice page live, `.box` div fix | DONE — VERIFIED | User confirmed rendering |
+| D3 | Interpol blog guide created | DONE — VERIFIED | Commit e399070; now indexed (4 clicks/150 impr in 28d to 2026-11-18) |
+| D4 | Internal links on criminal hub + 6 sibling pages, blog card, sitemap, hreflang fix, FAQ schema | DONE — VERIFIED | 2026-10-09 audit; commit 95c1120 |
+| D5 | Family/IP hub content + FAQ schema | DONE — VERIFIED | Commit 2042ce2 |
+| D6 | Indexing requests (Interpol page, guide, family-law, IP) | DONE — VERIFIED | GSC: Interpol practice page ~654 impressions (28d to 2026-11-18); no "crawled/discovered – not indexed" pages |
+| D7 | GBP support-case draft | DONE — SUPERSEDED | Not needed; ownership claimed via verification (D12) |
+| D8 | Mockup of Interpol Google result card | DONE — VERIFIED | Shown in chat |
+| D9 | T1 audit: repo vs handover docs | DONE — VERIFIED | 2026-10-09 audit |
+| D10 | New static Arabic hubs `/ar/real-estate-law.html`, `/ar/labor-employment-law.html` + hreflang + sitemap | DONE — VERIFIED | Commit 690ba6c; live; /ar/real-estate-law got 46 impressions/1 click by 2026-11-18 |
+| D11 | Expanded hubs: labor, criminal, maritime, real-estate (intro + FAQs + FAQPage schema + related guides, 5 langs where applicable) | DONE — VERIFIED | Commit 91df5a4; indexing requested for all |
+| D12 | GBP ownership: access request 2026-11-17 (no reply from former-staff owner) → verified by SMS to 050 338 9154 on 2026-11-25; advo@ now manages profile | DONE — VERIFIED (role level to confirm, T15) | Chrome screenshots: "You're now verified", management controls visible |
+| D13 | GBP cleanup: hours daily 9–20, services pruned (removed non-offered) + added Family, Probate, Arbitration, Labor, Construction, Banking, Sports, Real estate; **website fixed from alhosanilawyers.com → ismailibrahimalhos.com** | DONE — VERIFIED | Edit pages in Chrome; website confirmed correct in Incognito (public panel cache lag in normal browser) |
+| D14 | Website hours changed to "Every day, 9:00 AM – 8:00 PM" (5 languages + JSON-LD openingHoursSpecification Mon–Sun 09:00–20:00) on index.html + ar/index.html | DONE — VERIFIED | Commit 7a5a045; live fetch showed new hours |
+| D15 | GSC status checks 2026-11-20 and 2026-11-25 | DONE — VERIFIED | 28d to 11-23: 69 clicks, 4.53K impr, CTR 1.5%, avg position 46.7 (56.1 early Oct → 49.8 Nov 15 → 47.5 Nov 18 → 46.7); 150 indexed / 5 not indexed (3 redirect, 1 404, 1 canonical — all normal) |
