@@ -1,7 +1,7 @@
 # TODO.md
 
 Statuses: TODO | IN PROGRESS | BLOCKED | DONE — VERIFIED | DONE — UNVERIFIED. Verified = supported by evidence in the conversation (user screenshot or live check).
-Last updated: 2026-11-25.
+Last updated: 2026-11-30.
 
 ## Pending
 
@@ -42,3 +42,4 @@ Priority notes: no P0. Keep NAP identical everywhere: Salem Building (Garhoud St
 | D13 | GBP cleanup: hours daily 9–20, services pruned (removed non-offered) + added Family, Probate, Arbitration, Labor, Construction, Banking, Sports, Real estate; **website fixed from alhosanilawyers.com → ismailibrahimalhos.com** | DONE — VERIFIED | Edit pages in Chrome; website confirmed correct in Incognito (public panel cache lag in normal browser) |
 | D14 | Website hours changed to "Every day, 9:00 AM – 8:00 PM" (5 languages + JSON-LD openingHoursSpecification Mon–Sun 09:00–20:00) on index.html + ar/index.html | DONE — VERIFIED | Commit 7a5a045; live fetch showed new hours |
 | D15 | GSC status checks 2026-11-20 and 2026-11-25 | DONE — VERIFIED | 28d to 11-23: 69 clicks, 4.53K impr, CTR 1.5%, avg position 46.7 (56.1 early Oct → 49.8 Nov 15 → 47.5 Nov 18 → 46.7); 150 indexed / 5 not indexed (3 redirect, 1 404, 1 canonical — all normal) |
+| D16 | arbitration.html expanded: intro (h2_about/p1/p2), 4 FAQs + FAQPage schema, related list (construction/sports arbitration, construction law), new title/meta, 5-lang i18n parity, sitemap lastmod 2026-11-30. Local edit; QC passed (HTML balance, JSON-LD, i18n, links) | DONE — UNVERIFIED (not pushed/live yet) | Awaiting user commit/push, then GSC indexing request ~60s after deploy; advocate to review legal wording (Federal Law No. 6 of 2018; DIFC-LCIA naming on sv1 may be outdated) |

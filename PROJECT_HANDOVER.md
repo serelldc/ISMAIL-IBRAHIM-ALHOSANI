@@ -97,3 +97,6 @@ Audit repo vs this document (no edits), then check GSC indexing for the Interpol
 
 ## Multi-conversation note
 This is one part of a larger project (SEO, reputation, GBP, content). Import handovers from earlier segments for: prior page builds, competitor/reputation cases, analytics setup.
+
+## Update — 2026-11-30
+SEO_GROWTH_PLAN.md item #1 done locally: `arbitration.html` expanded (was ~117 words, no FAQ). Added intro, 4 FAQs + FAQPage JSON-LD, related list, title "Arbitration Lawyer in Dubai | DIAC & International Arbitration", meta (146 chars), 5-language keys, CSS copied from labor-employment-law.html; `sitemap.xml` lastmod → 2026-11-30. QC passed (parser balance, JSON-LD parse, i18n parity, links). NOT yet committed/pushed. Advocate to confirm: Federal Law No. 6 of 2018 reference, DIFC-LCIA naming on sv1 card / sub-page (institution status may have changed), enforcement FAQ wording. Next: plan #2 (real-estate cannibalization), #3 (FAQ+schema on deep pages).
