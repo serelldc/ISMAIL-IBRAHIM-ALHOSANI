@@ -928,6 +928,7 @@ de: {
 }
 };
 
+const AR_STATIC_PAGES = ["child-custody-lawyer-dubai.html", "civil-litigation-lawyer-dubai.html", "commercial-litigation-lawyer-dubai.html", "company-formation-lawyer-dubai.html", "criminal-defense-lawyer-dubai.html", "debt-recovery-lawyer-dubai.html", "diac-arbitration-lawyer-dubai.html", "divorce-lawyer-dubai.html", "employment-dispute-lawyer-dubai.html", "inheritance-probate-lawyer-dubai.html", "labor-employment-law.html", "landlord-tenant-lawyer-dubai.html", "mainland-company-setup-dubai.html", "property-dispute-lawyer-dubai.html", "real-estate-law.html", "tenancy-dispute-lawyer-dubai.html", "trademark-lawyer-dubai.html"]; // pages that exist under /ar/; all others live at the site root
 const SUBS_HREFS = {
   1:["divorce-lawyer-dubai.html", "child-custody-lawyer-dubai.html", "alimony-maintenance-lawyer-dubai.html", "child-custody-visitation-lawyer-dubai.html", "child-support-lawyer-dubai.html", "domestic-violence-lawyer-dubai.html", "expat-family-lawyer-dubai.html", "family-appeal-lawyer-dubai.html", "family-judgment-enforcement-lawyer-dubai.html", "family-mediation-lawyer-dubai.html", "guardianship-parental-rights-lawyer-dubai.html", "inheritance-probate-lawyer-dubai.html", "marriage-contracts-prenuptial-lawyer-dubai.html", "wills-lawyer-dubai.html"],
   2:["criminal-defense-lawyer-dubai.html", "bail-release-lawyer-dubai.html", "white-collar-crime-lawyer-dubai.html", "criminal-appeal-lawyer-dubai.html", "criminal-complaint-lawyer-dubai.html", "criminal-litigation-lawyer-dubai.html", "cybercrime-lawyer-dubai.html", "defamation-lawyer-dubai.html", "drug-offences-lawyer-dubai.html", "fraud-breach-of-trust-lawyer-dubai.html", "theft-assault-lawyer-dubai.html", "travel-ban-lawyer-dubai.html"],
@@ -1532,7 +1533,7 @@ function renderMegaSubs(practiceKey){
   subs.forEach(function(pair){
     var li = document.createElement('li');
     var a = document.createElement('a');
-    a.href = pair[1] || ('index.html#practice-' + practiceKey);
+    a.href = pair[1] ? ((AR_STATIC_PAGES.indexOf(pair[1]) > -1 ? '' : '/') + pair[1]) : ('/index.html#practice-' + practiceKey);
     a.textContent = pair[0];
     li.appendChild(a);
     right.appendChild(li);
