@@ -114,7 +114,7 @@ ul{list-style:none;}
 
 /* Stats */
 .stats{background:var(--black2);padding:34px 0;}
-.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;text-align:center;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;text-align:center;}
 .stat{border-top:3px solid var(--gold);padding-top:14px;}
 .stat:nth-child(1){border-color:#3f7dd6;}
 .stat:nth-child(2){border-color:#5ea0e8;}
@@ -306,7 +306,6 @@ html[dir="rtl"] .contact-form input[type="tel"]{direction:rtl;text-align:right;}
   <div class="container topbar-inner">
     <div class="topbar-links">
       <a href="#why" data-i18n="tb_why">Why Choose Us</a>
-      <a href="#testimonials" data-i18n="tb_testimonials">Testimonials</a>
       <a href="#approach" data-i18n="tb_approach">Our Approach</a>
       <a href="/blog.html" data-i18n="tb_blog">Legal Insights</a>
     </div>
@@ -404,12 +403,9 @@ html[dir="rtl"] .contact-form input[type="tel"]{direction:rtl;text-align:right;}
 <!-- ===== STATS BAR ===== -->
 <section class="stats">
   <div class="container stats-grid">
-    <div class="stat"><span class="stat-num">10+</span><span class="stat-label" data-i18n="stats_years">years in practice</span></div>
-    <div class="stat"><span class="stat-num">1000+</span><span class="stat-label" data-i18n="stats_cases">cases handled</span></div>
     <div class="stat"><span class="stat-num">5</span><span class="stat-label" data-i18n="stats_languages">languages spoken</span></div>
-    <div class="stat"><span class="stat-num">4</span><span class="stat-label" data-i18n="stats_offices">Dubai office</span></div>
+    <div class="stat"><span class="stat-num">14</span><span class="stat-label" data-i18n="stats_areas">practice areas</span></div>
     <div class="stat"><span class="stat-num">✓</span><span class="stat-label" data-i18n="stats_licensed">Ministry of Justice licensed</span></div>
-    <div class="stat"><span class="stat-num">✓</span><span class="stat-label" data-i18n="stats_courts">DIFC &amp; onshore courts</span></div>
   </div>
 </section>
 
@@ -424,8 +420,7 @@ html[dir="rtl"] .contact-form input[type="tel"]{direction:rtl;text-align:right;}
       </blockquote>
       <p data-i18n="about_para1">
         Ismail Ibrahim Alhosani Advocates &amp; Legal Consultants advises individuals and businesses on family, criminal,
-        civil, commercial, and real estate matters across the UAE. The firm is registered with the UAE Ministry of Justice
-        and handles cases before local courts as well as DIFC courts.
+        civil, commercial, and real estate matters across the UAE. The firm is registered with the UAE Ministry of Justice.
       </p>
       <p data-i18n="about_para2">
         Consultations are available in Arabic, English, Chinese, Russian, and German, allowing the firm to serve UAE
@@ -521,20 +516,6 @@ html[dir="rtl"] .contact-form input[type="tel"]{direction:rtl;text-align:right;}
   </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <h2 data-i18n="testimonials_title">What Our Clients Say</h2>
-    <div class="divider center"></div>
-    <p class="section-intro" data-i18n="testimonials_note">Real feedback from clients we've represented across the UAE.</p>
-    <div class="testimonials-grid">
-      <blockquote class="testimonial-card"><p data-i18n="ph_testimonial_1">After my divorce, I was facing a very difficult custody case and needed a lawyer who understood both the legal and human side of it. Mr. Alhosani handled everything with real professionalism, explained each step clearly, and helped me reach a custody arrangement that protects my children's future.</p><cite data-i18n="ph_client_name_1">— Mariam Al Falasi, Dubai</cite></blockquote>
-      <blockquote class="testimonial-card"><p data-i18n="ph_testimonial_2">My business partner and I ran into a serious shareholder dispute while growing our company in Dubai, and it nearly derailed the whole business. The team helped us untangle the contract terms and negotiate a resolution both sides could live with, without a long court battle.</p><cite data-i18n="ph_client_name_2">— Chen Xiaoyan, Dubai</cite></blockquote>
-      <blockquote class="testimonial-card"><p data-i18n="ph_testimonial_3">My employer ended my contract with no notice and held back two months of salary. I didn't know where to turn. The team explained my rights clearly, filed my case with MOHRE, and stayed in touch at every stage. I received my full settlement and finally felt like someone was on my side.</p><cite data-i18n="ph_client_name_3">— Maria Santos, Dubai</cite></blockquote>
-    </div>
-  </div>
-</section>
-
 <!-- ===== FAQ ===== -->
 <section id="faq">
   <div class="container">
@@ -623,7 +604,7 @@ html[dir="rtl"] .contact-form input[type="tel"]{direction:rtl;text-align:right;}
 const I18N = {
 en: {
   dir:'ltr',
-  tb_why:"Why Choose Us", tb_testimonials:"Testimonials", tb_approach:"Our Approach", tb_blog:"Legal Insights", tb_contact_label:"Contact us now:",
+  tb_why:"Why Choose Us", tb_approach:"Our Approach", tb_blog:"Legal Insights", tb_contact_label:"Contact us now:",
   nav_home:"Home", nav_expertise:"Practice Areas", nav_about:"About", nav_approach:"Our Approach", nav_faq:"FAQ", nav_contact:"Contact",
   aria_toggle_menu:"Toggle menu",
   practice_1:"Family Law", practice_2:"Criminal Law", practice_3:"Civil Law", practice_4:"Commercial & Corporate Law",
@@ -645,12 +626,11 @@ en: {
   practice_14_desc:"Player contracts, sponsorship agreements, and sports governance matters in the UAE.",
   hero1_tagline:"Trusted advocates & legal consultants in Dubai, UAE", hero1_cta:"Book a Consultation",
   hero2_title:"Full-Service Legal Practice", hero2_tagline:"Practical, results-driven representation you can rely on", hero2_cta:"Speak to an Advocate",
-  hero3_title:"Multilingual Legal Support", hero3_tagline:"Serving clients in Arabic, English, Chinese, Russian, and German", hero3_cta:"Book a Consultation",
-  stats_years:"years in practice", stats_cases:"cases handled", stats_languages:"languages spoken", stats_offices:"Dubai office", stats_licensed:"Ministry of Justice licensed", stats_courts:"DIFC & onshore courts",
+  hero3_title:"Multilingual Legal Support", hero3_tagline:"Serving clients in Arabic, English, Chinese, Russian, and German", hero3_cta:"Book a Consultation", stats_languages:"languages spoken", stats_licensed:"Ministry of Justice licensed",stats_areas:"practice areas",
   chat_scan:"Scan to chat",
   about_title:"About Ismail Ibrahim Alhosani",
   about_pullquote:"Advocate and legal consultant based in Dubai, providing representation and legal advice across the United Arab Emirates.",
-  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants advises individuals and businesses on family, criminal, civil, commercial, and real estate matters across the UAE. The firm is registered with the UAE Ministry of Justice and handles cases before local courts as well as DIFC courts.",
+  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants advises individuals and businesses on family, criminal, civil, commercial, and real estate matters across the UAE. The firm is registered with the UAE Ministry of Justice.",
   about_para2:"Consultations are available in Arabic, English, Chinese, Russian, and German, allowing the firm to serve UAE nationals, expatriates, and international clients directly, without relying on intermediaries.",
   btn_contact_me:"Contact Me Now", ph_lawyer_photo:"[Advocate photo — add when available]",
   why_title:"Why Choose Us",
@@ -665,11 +645,6 @@ en: {
   approach_3:"Strategy tailored to UAE law and your specific circumstances — no generic templates.",
   approach_4:"Regular updates as your case progresses through negotiation, filing, or court proceedings.",
   expertise_title:"Areas of Expertise",
-  testimonials_title:"What Our Clients Say", testimonials_note:"Real feedback from clients we've represented across the UAE.",
-  ph_testimonial_1:"After my divorce, I was facing a very difficult custody case and needed a lawyer who understood both the legal and human side of it. Mr. Alhosani handled everything with real professionalism, explained each step clearly, and helped me reach a custody arrangement that protects my children's future.",
-  ph_testimonial_2:"My business partner and I ran into a serious shareholder dispute while growing our company in Dubai, and it nearly derailed the whole business. The team helped us untangle the contract terms and negotiate a resolution both sides could live with, without a long court battle.",
-  ph_testimonial_3:"My employer ended my contract with no notice and held back two months of salary. I didn't know where to turn. The team explained my rights clearly, filed my case with MOHRE, and stayed in touch at every stage. I received my full settlement and finally felt like someone was on my side.",
-  ph_client_name_1:"— Mariam Al Falasi, Dubai", ph_client_name_2:"— Chen Xiaoyan, Dubai", ph_client_name_3:"— Maria Santos, Dubai",
   faq_title:"Frequently Asked Questions",
   faq_q1:"What areas of law do you practice?", faq_a1:"Family, criminal, civil, commercial, real estate, labor, inheritance, and arbitration matters across the UAE.",
   faq_q2:"Do you represent both individuals and companies?", faq_a2:"Yes — private individuals as well as local and foreign companies operating in the UAE.",
@@ -684,7 +659,7 @@ en: {
 },
 ar: {
   dir:'rtl',
-  tb_why:"لماذا تختارنا", tb_testimonials:"آراء العملاء", tb_approach:"منهجنا", tb_blog:"رؤى قانونية", tb_contact_label:"اتصل بنا الآن:",
+  tb_why:"لماذا تختارنا", tb_approach:"منهجنا", tb_blog:"رؤى قانونية", tb_contact_label:"اتصل بنا الآن:",
   nav_home:"الرئيسية", nav_expertise:"مجالات الممارسة", nav_about:"من نحن", nav_approach:"منهجنا", nav_faq:"الأسئلة الشائعة", nav_contact:"اتصل بنا",
   aria_toggle_menu:"فتح القائمة",
   practice_1:"قانون الأسرة", practice_2:"القانون الجنائي", practice_3:"القانون المدني", practice_4:"القانون التجاري والشركات",
@@ -706,12 +681,11 @@ ar: {
   practice_14_desc:"عقود اللاعبين، واتفاقيات الرعاية، ومسائل الحوكمة الرياضية في الإمارات.",
   hero1_tagline:"محامون واستشاريون قانونيون موثوقون في دبي، الإمارات", hero1_cta:"احجز استشارة",
   hero2_title:"خدمات قانونية شاملة", hero2_tagline:"تمثيل عملي يركز على النتائج يمكنك الاعتماد عليه", hero2_cta:"تحدث مع محامٍ",
-  hero3_title:"دعم قانوني متعدد اللغات", hero3_tagline:"نخدم العملاء بالعربية والإنجليزية والصينية والروسية والألمانية", hero3_cta:"احجز استشارة",
-  stats_years:"سنوات من الممارسة", stats_cases:"قضية تمت معالجتها", stats_languages:"لغات نتحدث بها", stats_offices:"مكتب في دبي", stats_licensed:"مرخص من وزارة العدل", stats_courts:"محاكم دبي المحلية و DIFC",
+  hero3_title:"دعم قانوني متعدد اللغات", hero3_tagline:"نخدم العملاء بالعربية والإنجليزية والصينية والروسية والألمانية", hero3_cta:"احجز استشارة", stats_languages:"لغات نتحدث بها", stats_licensed:"مرخص من وزارة العدل",stats_areas:"مجالات عمل",
   chat_scan:"امسح للمحادثة",
   about_title:"عن اسماعيل ابراهيم الحوسني",
   about_pullquote:"محامٍ ومستشار قانوني مقره دبي، يقدم التمثيل والاستشارات القانونية في جميع أنحاء دولة الإمارات.",
-  about_para1:"يقدم مكتب اسماعيل ابراهيم الحوسني للمحاماة والاستشارات القانونية الاستشارة للأفراد والشركات في قضايا الأسرة والجنائية والمدنية والتجارية والعقارية في جميع أنحاء الإمارات. المكتب مسجل لدى وزارة العدل الإماراتية ويتولى القضايا أمام المحاكم المحلية ومحاكم مركز دبي المالي العالمي.",
+  about_para1:"يقدم مكتب اسماعيل ابراهيم الحوسني للمحاماة والاستشارات القانونية الاستشارة للأفراد والشركات في قضايا الأسرة والجنائية والمدنية والتجارية والعقارية في جميع أنحاء الإمارات. المكتب مسجل لدى وزارة العدل الإماراتية.",
   about_para2:"تتوفر الاستشارات بالعربية والإنجليزية والصينية والروسية والألمانية، مما يتيح للمكتب خدمة المواطنين والمقيمين والعملاء الدوليين مباشرة دون وسطاء.",
   btn_contact_me:"تواصل معي الآن", ph_lawyer_photo:"[صورة المحامي — تُضاف عند توفرها]",
   why_title:"لماذا تختارنا",
@@ -726,11 +700,6 @@ ar: {
   approach_3:"استراتيجية مصممة خصيصًا لقانون الإمارات وظروفك الخاصة — بدون قوالب عامة.",
   approach_4:"تحديثات منتظمة أثناء تقدم قضيتك عبر التفاوض أو التقديم أو إجراءات المحكمة.",
   expertise_title:"مجالات الخبرة",
-  testimonials_title:"ماذا يقول عملاؤنا", testimonials_note:"آراء حقيقية من عملاء تشرفنا بتمثيلهم في جميع أنحاء الإمارات.",
-  ph_testimonial_1:"بعد انفصالي، مررت بقضية حضانة صعبة للغاية وكنت بحاجة إلى محامٍ يتفهم الجانبين القانوني والإنساني معًا. تعامل الأستاذ الحصني مع كل التفاصيل بمهنية عالية، ووضّح لي كل خطوة بوضوح، وساعدني في التوصل إلى ترتيب حضانة يحفظ مستقبل أطفالي.",
-  ph_testimonial_2:"واجهت أنا وشريكي نزاعًا خطيرًا حول حصص الملكية أثناء توسيع شركتنا في دبي، وكاد ذلك يعطل العمل بأكمله. ساعدنا الفريق في توضيح بنود العقد والتفاوض على حل يرضي الطرفين، دون الدخول في نزاع قضائي طويل.",
-  ph_testimonial_3:"أنهى صاحب العمل عقدي دون إشعار مسبق واحتجز راتب شهرين. لم أكن أعرف إلى أين أتجه. أوضح لي الفريق حقوقي بوضوح، وتقدموا بشكواي لدى وزارة الموارد البشرية والتوطين، وبقوا على تواصل معي في كل مرحلة. حصلت على مستحقاتي كاملة وشعرت أخيرًا أن هناك من يقف إلى جانبي.",
-  ph_client_name_1:"— مريم الفلاسي، دبي", ph_client_name_2:"— تشين شياويان، دبي", ph_client_name_3:"— ماريا سانتوس، دبي",
   faq_title:"الأسئلة الشائعة",
   faq_q1:"ما هي مجالات القانون التي تمارسونها؟", faq_a1:"قضايا الأسرة والجنائية والمدنية والتجارية والعقارية والعمالية والميراث والتحكيم في جميع أنحاء الإمارات.",
   faq_q2:"هل تمثلون الأفراد والشركات؟", faq_a2:"نعم — الأفراد وكذلك الشركات المحلية والأجنبية العاملة في الإمارات.",
@@ -745,7 +714,7 @@ ar: {
 },
 zh: {
   dir:'ltr',
-  tb_why:"选择我们的理由", tb_testimonials:"客户评价", tb_approach:"我们的方法", tb_blog:"法律资讯", tb_contact_label:"立即联系我们:",
+  tb_why:"选择我们的理由", tb_approach:"我们的方法", tb_blog:"法律资讯", tb_contact_label:"立即联系我们:",
   nav_home:"首页", nav_expertise:"业务领域", nav_about:"关于我们", nav_approach:"我们的方法", nav_faq:"常见问题", nav_contact:"联系我们",
   aria_toggle_menu:"切换菜单",
   practice_1:"家庭法", practice_2:"刑法", practice_3:"民法", practice_4:"商业与公司法",
@@ -767,12 +736,11 @@ zh: {
   practice_14_desc:"处理阿联酋境内的球员合同、赞助协议及体育治理事务。",
   hero1_tagline:"值得信赖的迪拜律师与法律顾问", hero1_cta:"预约咨询",
   hero2_title:"全方位法律服务", hero2_tagline:"务实、注重结果、值得信赖的法律代理", hero2_cta:"咨询律师",
-  hero3_title:"多语言法律支持", hero3_tagline:"提供阿拉伯语、英语、中文、俄语和德语服务", hero3_cta:"预约咨询",
-  stats_years:"执业年数", stats_cases:"处理案件数", stats_languages:"提供语言数", stats_offices:"迪拜办公室", stats_licensed:"获司法部认证", stats_courts:"迪拜法院与DIFC法院",
+  hero3_title:"多语言法律支持", hero3_tagline:"提供阿拉伯语、英语、中文、俄语和德语服务", hero3_cta:"预约咨询", stats_languages:"提供语言数", stats_licensed:"获司法部认证",stats_areas:"业务领域",
   chat_scan:"扫码聊天",
   about_title:"关于 Ismail Ibrahim Alhosani",
   about_pullquote:"总部位于迪拜的律师与法律顾问,为阿联酋各地提供法律代理与咨询服务。",
-  about_para1:"Ismail Ibrahim Alhosani 律师事务所为阿联酋各地的个人和企业提供家庭、刑事、民事、商业及房地产事务方面的咨询。事务所已在阿联酋司法部注册,并可在本地法院及DIFC法院处理案件。",
+  about_para1:"Ismail Ibrahim Alhosani 律师事务所为阿联酋各地的个人和企业提供家庭、刑事、民事、商业及房地产事务方面的咨询。事务所已在阿联酋司法部注册。",
   about_para2:"咨询服务提供阿拉伯语、英语、中文、俄语和德语,使事务所能够直接为阿联酋公民、外籍人士及国际客户提供服务,无需中间人。",
   btn_contact_me:"立即联系我", ph_lawyer_photo:"[律师照片 — 待补充]",
   why_title:"选择我们的理由",
@@ -787,11 +755,6 @@ zh: {
   approach_3:"根据阿联酋法律及您的具体情况量身定制策略 — 而非通用模板。",
   approach_4:"在协商、提交文件或法庭程序推进过程中提供定期更新。",
   expertise_title:"专业领域",
-  testimonials_title:"客户评价", testimonials_note:"来自我们在阿联酋各地代理客户的真实反馈。",
-  ph_testimonial_1:"离婚后，我面临一场非常艰难的抚养权官司，需要一位既懂法律又懂人情的律师。Alhosani律师非常专业地处理了每一个细节，清楚地向我解释每一步，并帮助我达成了一项能够保障孩子未来的抚养安排。",
-  ph_testimonial_2:"我和合伙人在迪拜发展公司时遇到了严重的股权纠纷，几乎影响到整个业务。律所团队帮我们理清了合同条款，协商出双方都能接受的方案，避免了漫长的诉讼。",
-  ph_testimonial_3:"雇主在没有提前通知的情况下终止了我的合同，还扣了我两个月的工资，我完全不知道该怎么办。律所团队清楚地向我说明了我的权利，帮我向人力资源和外籍人才部提交了申诉，并在每个阶段都保持联系。最终我拿到了全部应得的补偿，也第一次真正感觉到有人在为我争取权益。",
-  ph_client_name_1:"— Mariam Al Falasi，迪拜", ph_client_name_2:"— 陈晓燕，迪拜", ph_client_name_3:"— Maria Santos，迪拜",
   faq_title:"常见问题",
   faq_q1:"你们从事哪些法律领域?", faq_a1:"我们处理阿联酋境内的家庭、刑事、民事、商业、房地产、劳动、继承及仲裁事务。",
   faq_q2:"你们是否同时代理个人和公司客户?", faq_a2:"是的 — 我们为个人客户以及在阿联酋经营的本地和外国公司提供服务。",
@@ -806,7 +769,7 @@ zh: {
 },
 ru: {
   dir:'ltr',
-  tb_why:"Почему мы", tb_testimonials:"Отзывы", tb_approach:"Наш подход", tb_blog:"Юридические статьи", tb_contact_label:"Свяжитесь с нами:",
+  tb_why:"Почему мы", tb_approach:"Наш подход", tb_blog:"Юридические статьи", tb_contact_label:"Свяжитесь с нами:",
   nav_home:"Главная", nav_expertise:"Практика", nav_about:"О нас", nav_approach:"Наш подход", nav_faq:"Вопросы и ответы", nav_contact:"Контакты",
   aria_toggle_menu:"Открыть меню",
   practice_1:"Семейное право", practice_2:"Уголовное право", practice_3:"Гражданское право", practice_4:"Коммерческое и корпоративное право",
@@ -828,12 +791,11 @@ ru: {
   practice_14_desc:"Контракты игроков, спонсорские соглашения и вопросы спортивного управления в ОАЭ.",
   hero1_tagline:"Надёжные адвокаты и юридические консультанты в Дубае, ОАЭ", hero1_cta:"Записаться на консультацию",
   hero2_title:"Юридические услуги полного цикла", hero2_tagline:"Практичное представительство, ориентированное на результат", hero2_cta:"Поговорить с адвокатом",
-  hero3_title:"Юридическая поддержка на разных языках", hero3_tagline:"Обслуживаем клиентов на арабском, английском, китайском, русском и немецком", hero3_cta:"Записаться на консультацию",
-  stats_years:"лет практики", stats_cases:"рассмотренных дел", stats_languages:"языков обслуживания", stats_offices:"офис в Дубае", stats_licensed:"Лицензия Минюста", stats_courts:"Суды Дубая и DIFC",
+  hero3_title:"Юридическая поддержка на разных языках", hero3_tagline:"Обслуживаем клиентов на арабском, английском, китайском, русском и немецком", hero3_cta:"Записаться на консультацию", stats_languages:"языков обслуживания", stats_licensed:"Лицензия Минюста",stats_areas:"направлений практики",
   chat_scan:"Сканируйте для чата",
   about_title:"О Ismail Ibrahim Alhosani",
   about_pullquote:"Адвокат и юридический консультант, базирующийся в Дубае, предоставляет представительство и консультации по всему ОАЭ.",
-  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants консультирует частных лиц и компании по семейным, уголовным, гражданским, коммерческим и земельным вопросам по всему ОАЭ. Компания зарегистрирована в Министерстве юстиции ОАЭ и ведёт дела в местных судах, а также в судах DIFC.",
+  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants консультирует частных лиц и компании по семейным, уголовным, гражданским, коммерческим и земельным вопросам по всему ОАЭ. Компания зарегистрирована в Министерстве юстиции ОАЭ.",
   about_para2:"Консультации доступны на арабском, английском, китайском, русском и немецком языках, что позволяет компании напрямую обслуживать граждан ОАЭ, экспатов и международных клиентов без посредников.",
   btn_contact_me:"Связаться со мной", ph_lawyer_photo:"[Фото адвоката — добавить позже]",
   why_title:"Почему выбирают нас",
@@ -848,11 +810,6 @@ ru: {
   approach_3:"Стратегия, разработанная с учётом законов ОАЭ и ваших конкретных обстоятельств — без шаблонов.",
   approach_4:"Регулярные обновления по мере продвижения вашего дела — переговоры, подача документов или судебные заседания.",
   expertise_title:"Области практики",
-  testimonials_title:"Отзывы наших клиентов", testimonials_note:"Реальные отзывы клиентов, которых мы представляли по всему ОАЭ.",
-  ph_testimonial_1:"После развода мне предстояло очень непростое дело об опеке над детьми, и мне нужен был адвокат, понимающий и юридическую, и человеческую сторону вопроса. Господин Альхосани профессионально разобрался во всех деталях, ясно объяснял каждый шаг и помог мне достичь соглашения об опеке, которое защищает будущее моих детей.",
-  ph_testimonial_2:"У нас с партнёром возник серьёзный спор о долях при развитии нашей компании в Дубае, который едва не сорвал весь бизнес. Команда помогла разобраться в условиях договора и договориться о решении, приемлемом для обеих сторон, избежав долгого судебного разбирательства.",
-  ph_testimonial_3:"Работодатель расторг мой контракт без предупреждения и удержал зарплату за два месяца. Я не знала, к кому обратиться. Команда чётко разъяснила мои права, подала жалобу в Министерство трудовых ресурсов и оставалась на связи со мной на каждом этапе. Я получила полную компенсацию и впервые почувствовала, что кто-то действительно на моей стороне.",
-  ph_client_name_1:"— Мариам Аль-Фаласи, Дубай", ph_client_name_2:"— Чэнь Сяоянь, Дубай", ph_client_name_3:"— Мария Сантос, Дубай",
   faq_title:"Часто задаваемые вопросы",
   faq_q1:"В каких областях права вы практикуете?", faq_a1:"Семейные, уголовные, гражданские, коммерческие, земельные, трудовые, наследственные дела и арбитраж по всему ОАЭ.",
   faq_q2:"Вы представляете как физических лиц, так и компании?", faq_a2:"Да — частных лиц, а также местные и иностранные компании, работающие в ОАЭ.",
@@ -867,7 +824,7 @@ ru: {
 },
 de: {
   dir:'ltr',
-  tb_why:"Warum wir", tb_testimonials:"Referenzen", tb_approach:"Unser Ansatz", tb_blog:"Rechtliche Einblicke", tb_contact_label:"Kontaktieren Sie uns:",
+  tb_why:"Warum wir", tb_approach:"Unser Ansatz", tb_blog:"Rechtliche Einblicke", tb_contact_label:"Kontaktieren Sie uns:",
   nav_home:"Startseite", nav_expertise:"Rechtsgebiete", nav_about:"Über uns", nav_approach:"Unser Ansatz", nav_faq:"FAQ", nav_contact:"Kontakt",
   aria_toggle_menu:"Menü öffnen",
   practice_1:"Familienrecht", practice_2:"Strafrecht", practice_3:"Zivilrecht", practice_4:"Handels- und Gesellschaftsrecht",
@@ -889,12 +846,11 @@ de: {
   practice_14_desc:"Spielerverträge, Sponsoringvereinbarungen und Fragen der Sport-Governance in den VAE.",
   hero1_tagline:"Vertrauenswürdige Anwälte und Rechtsberater in Dubai, VAE", hero1_cta:"Beratungstermin vereinbaren",
   hero2_title:"Umfassende Rechtsberatung", hero2_tagline:"Praxisnahe, ergebnisorientierte Vertretung, auf die Sie sich verlassen können", hero2_cta:"Mit einem Anwalt sprechen",
-  hero3_title:"Mehrsprachige Rechtsberatung", hero3_tagline:"Wir betreuen Mandanten auf Arabisch, Englisch, Chinesisch, Russisch und Deutsch", hero3_cta:"Beratungstermin vereinbaren",
-  stats_years:"Jahre Praxiserfahrung", stats_cases:"bearbeitete Fälle", stats_languages:"angebotene Sprachen", stats_offices:"Büro in Dubai", stats_licensed:"Lizenziert vom Justizministerium", stats_courts:"Gerichte in Dubai & DIFC",
+  hero3_title:"Mehrsprachige Rechtsberatung", hero3_tagline:"Wir betreuen Mandanten auf Arabisch, Englisch, Chinesisch, Russisch und Deutsch", hero3_cta:"Beratungstermin vereinbaren", stats_languages:"angebotene Sprachen", stats_licensed:"Lizenziert vom Justizministerium",stats_areas:"Rechtsgebiete",
   chat_scan:"Zum Chatten scannen",
   about_title:"Über Ismail Ibrahim Alhosani",
   about_pullquote:"In Dubai ansässiger Anwalt und Rechtsberater, der Vertretung und Rechtsberatung in den gesamten VAE anbietet.",
-  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants berät Privatpersonen und Unternehmen in Familien-, Straf-, Zivil-, Handels- und Immobilienangelegenheiten in den gesamten VAE. Die Kanzlei ist beim Justizministerium der VAE registriert und vertritt Mandanten vor lokalen Gerichten sowie den DIFC-Gerichten.",
+  about_para1:"Ismail Ibrahim Alhosani Advocates & Legal Consultants berät Privatpersonen und Unternehmen in Familien-, Straf-, Zivil-, Handels- und Immobilienangelegenheiten in den gesamten VAE. Die Kanzlei ist beim Justizministerium der VAE registriert.",
   about_para2:"Beratungen sind auf Arabisch, Englisch, Chinesisch, Russisch und Deutsch verfügbar, sodass die Kanzlei Staatsangehörige der VAE, Expatriates und internationale Mandanten direkt betreuen kann — ohne Vermittler.",
   btn_contact_me:"Jetzt kontaktieren", ph_lawyer_photo:"[Foto des Anwalts — später ergänzen]",
   why_title:"Warum uns wählen",
@@ -909,11 +865,6 @@ de: {
   approach_3:"Auf das Recht der VAE und Ihre individuelle Situation zugeschnittene Strategie — keine generischen Vorlagen.",
   approach_4:"Regelmäßige Updates während Ihr Fall durch Verhandlung, Einreichung oder Gerichtsverfahren fortschreitet.",
   expertise_title:"Fachgebiete",
-  testimonials_title:"Das sagen unsere Mandanten", testimonials_note:"Echtes Feedback von Mandanten, die wir in den gesamten VAE vertreten haben.",
-  ph_testimonial_1:"Nach meiner Scheidung stand mir ein sehr schwieriges Sorgerechtsverfahren bevor, und ich brauchte einen Anwalt, der sowohl die rechtliche als auch die menschliche Seite versteht. Herr Alhosani behandelte jedes Detail mit echter Professionalität, erklärte mir jeden Schritt klar und half mir, eine Sorgerechtsregelung zu erreichen, die die Zukunft meiner Kinder schützt.",
-  ph_testimonial_2:"Mein Geschäftspartner und ich gerieten beim Ausbau unseres Unternehmens in Dubai in einen ernsten Streit über die Gesellschaftsanteile, der das gesamte Geschäft fast zum Scheitern gebracht hätte. Das Team half uns, die Vertragsbedingungen zu klären und eine für beide Seiten tragbare Lösung auszuhandeln, ganz ohne langen Rechtsstreit.",
-  ph_testimonial_3:"Mein Arbeitgeber beendete meinen Vertrag ohne Vorankündigung und behielt zwei Monatsgehälter ein. Ich wusste nicht, an wen ich mich wenden sollte. Das Team erklärte mir meine Rechte klar und deutlich, reichte meinen Fall beim Arbeitsministerium ein und blieb in jeder Phase mit mir in Kontakt. Ich erhielt meine vollständige Abfindung und hatte endlich das Gefühl, dass jemand wirklich auf meiner Seite steht.",
-  ph_client_name_1:"— Mariam Al Falasi, Dubai", ph_client_name_2:"— Chen Xiaoyan, Dubai", ph_client_name_3:"— Maria Santos, Dubai",
   faq_title:"Häufig gestellte Fragen",
   faq_q1:"Welche Rechtsgebiete decken Sie ab?", faq_a1:"Familien-, Straf-, Zivil-, Handels-, Immobilien-, Arbeits-, Erbschafts- und Schiedsverfahren in den gesamten VAE.",
   faq_q2:"Vertreten Sie sowohl Privatpersonen als auch Unternehmen?", faq_a2:"Ja — Privatpersonen sowie lokale und ausländische Unternehmen, die in den VAE tätig sind.",
