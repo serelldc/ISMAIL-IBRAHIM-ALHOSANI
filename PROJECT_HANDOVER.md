@@ -117,3 +117,5 @@ GSC 28d to 2026-12-02: 55 clicks, 4.94K impr, CTR 1.1%, avg pos 49.6 (vs 69/4.53
 **2026-12-11:** GSC 28d to Dec 9: 52 clicks, 6.97K impr (+41% vs baseline), position 47.4. /ar/ indexing requested. Added guide 3 (construction defects) locally, unpushed (TODO D32).
 
 **2026-12-11 (later):** Client supplied DET licence (No. 1210668, issued 27/07/2023, expiry 26/07/2026 on the copy, printed 05/08/2025). No Ministry of Justice document supplied, so MoJ wording replaced by DET wording (TODO D33). Need renewed licence copy; restore MoJ/advocate-registration claims only with proof.
+
+**2026-12-11 (later):** Guides 4 (copyright, hire-a-lawyer angle, targets "hire copyright lawyer") and 5 (probate, targets "hire probate lawyer") added locally, unpushed (TODO D34). Probate guide is deliberately generic: no statute/court-name claims.
