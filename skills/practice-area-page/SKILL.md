@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 Use these exact values everywhere contact info appears on a practice-area page. Do not use any other phone number, email, or address.
 
-- **Phone:** `+971 50 338 9154` → `tel:+971503389154` (header link) and `https://wa.me/971503389154` (WhatsApp bubble + "Message on WhatsApp" buttons)
+- **Phone:** `+971 50 338 9154` → `tel:+971503389154` (header link) and `https://wa.me/971547125676` (WhatsApp bubble + "Message on WhatsApp" buttons)
 - **Email:** `advo@ismailibrahimalhos.com` (footer `mailto:` link)
 - **Address:** Salem Building, Al Garhoud, Office 317, 3rd Floor, Dubai, UAE
 - **Office Hours:** Sunday–Thursday, 9:00 AM – 6:00 PM
@@ -221,7 +221,7 @@ The `<style>` block is identical across all 6 standard-template pages (DIAC, Awa
 4. Write unique EN content for: `page_title`, `lead`, `box`, `p1`–`p3`, 6 steps, 6 scenarios, 7 services, 5 FAQs.
 5. Translate every one of those keys into AR, ZH, RU, DE — do this before committing, not after.
 6. Confirm phone/email/footer values match Section 4 exactly (they should already be correct if copied from a post-update reference page).
-7. Verify all CTA links (`index.html#contact`, `https://wa.me/971503389154`) and the `arbitration.html`/category breadcrumb link work.
+7. Verify all CTA links (`index.html#contact`, `https://wa.me/971547125676`) and the `arbitration.html`/category breadcrumb link work.
 8. Add the new page as a link from its category hub page (e.g. `arbitration.html`) and, if applicable, from `index.html`'s mega-menu.
 9. Commit, then live-verify: load the page and switch through all 5 languages, confirming no blank/fallback text appears anywhere.
 10. If this checklist or the shared structure changes, **update this SKILL.md to match.**
